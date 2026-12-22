@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Локальный AI-помощник</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Локальный AI-помощник</h1>
+            <p>Работает на модели Qwen 2.5 через Ollama</p>
+            <span id="status">Локальная модель: qwen2.5:3b</span>
+        </header>
+
+        <main>
+            <!-- Настройки генерации -->
+            <section class="settings">
+                <div class="setting-control">
+                    <label for="temperature">
+                        Температура:
+                        <output id="temperature-value">0.7</output>
+                    </label>
+
+                    <input
+                        type="range"
+                        id="temperature"
+                        min="0"
+                        max="1.5"
+                        step="0.1"
+                        value="0.7"
+                    >
+                </div>
+
+                <div class="setting-control">
+                    <label for="max-tokens">
+                        Максимальная длина ответа:
+                    </label>
+
+                    <select id="max-tokens">
+                        <option value="128">128 токенов</option>
+                        <option value="256">256 токенов</option>
+                        <option value="512" selected>512 токенов</option>
+                        <option value="1024">1024 токена</option>
+                    </select>
+                </div>
+
+                <button type="button" id="clear-chat" class="secondary">
+                    Очистить историю
+                </button>
+            </section>
+
+            <!-- Область сообщений -->
+            <div id="chat" class="chat">
+                <div class="message assistant">
+                    Привет! Я твой локальный AI-помощник. Задавай вопросы!
+                </div>
+            </div>
+
+            <!-- Форма отправки -->
+            <form id="chat-form">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Напиши свой вопрос..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="send-button">
+                    Отправить
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
